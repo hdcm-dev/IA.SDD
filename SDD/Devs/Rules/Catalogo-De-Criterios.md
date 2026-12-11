@@ -2,9 +2,9 @@
 
 **Framework:** SDD
 **Documento:** Catalogo-De-Criterios.md
-**Versión:** 1.20
+**Versión:** 1.21
 **Estado:** Vigente
-**Fecha:** 2026-09-13
+**Fecha:** 2026-12-11
 **Nivel de aplicación (`Vocabulario-Rules.md` §4 R3):** Framework
 **Lector:** todo agente que enfrenta una situación y necesita saber qué criterio del método la resuelve
 
@@ -47,6 +47,7 @@ aplica sin su fundamento — y el fundamento es lo que permite reconocer cuándo
 | **Cambió el alcance después del handoff** —por el intake, por una mesa, por un expediente o por un pedido directo— y no se sabe si reabre backlog y roadmap | Si el cambio es de clase compromiso, diseño interno o nomenclatura, y qué reabre cada una | [`Rules-Backlog-Tecnico.md`](Rules-Backlog-Tecnico.md) §3.6, evento y criterio; [`Root-Rules.md`](Root-Rules.md) §14.2, lista mínima |
 | **Se aplicó un cambio al sistema** y hay que devolverlo a la especificación | Quién lo escribe, qué categorías toca y en qué orden, cómo se declara y quién lo comprueba | `Root-Rules.md` §14; `Expediente-Rules.md` §6 A13 a A15; `Master-Prompt.md` §10.0 comprobación 10 |
 | **El código contradice un ADR `Aceptado`** | Si es defecto del documento o deriva mayor, y por qué vía se resuelve | [`Deriva-Rules.md`](Deriva-Rules.md) §3, dimensión «decisión de arquitectura»; `Mesa-Rules.md` §6.1; `Master-Prompt.md` §10, P0 acotado |
+| **Un pedido o un requisito contradice un ADR `Aceptado`** | Si se frena, se cumple o se avisa; quién confirma, y qué pasa con el motivo del ADR anterior | [`Rules-Arquitectura-Tecnica.md`](Rules-Arquitectura-Tecnica.md) §3.7; `Master-Prompt.md` §8.1, «El aviso de derogación»; `Mesa-Rules.md` §7; `Root-Rules.md` §14.2 |
 | La procedencia está desfasada y hay que decidir si migrar | Si «seguir en la versión declarada» sigue siendo barato | `Master-Prompt-Reanudacion.md` §4.0.1, umbral de continuidad |
 | Hay una migración en vuelo y se quiere empezar otra cosa | Retomar o reempezar | `Master-Prompt-Reanudacion.md` §4, salida E |
 | Dos categorías declaran valores incompatibles de un conjunto cerrado | Quién arbitra | [`Master-Prompt.md`](../Orchestrator/Master-Prompt.md) §7.0, detención por arbitraje |
@@ -112,7 +113,7 @@ esta versión cada uno lleva su **marca de detección**: `[enumerable]` si un gu
 | [`Maqueta-Rules.md`](../Rules/Maqueta-Rules.md) | 14 | 2 | 12 |
 | [`Migracion-Rules.md`](../Rules/Migracion-Rules.md) | 8 | 3 | 5 |
 | [`Root-Rules.md`](../Rules/Root-Rules.md) | 7 | 3 | 4 |
-| [`Rules-Arquitectura-Tecnica.md`](../Rules/Rules-Arquitectura-Tecnica.md) | 11 | 7 | 4 |
+| [`Rules-Arquitectura-Tecnica.md`](../Rules/Rules-Arquitectura-Tecnica.md) | 14 | 10 | 4 |
 | [`Rules-Backlog-Tecnico.md`](../Rules/Rules-Backlog-Tecnico.md) | 11 | 5 | 6 |
 | [`Rules-Calidad-Y-Pruebas.md`](../Rules/Rules-Calidad-Y-Pruebas.md) | 10 | 8 | 2 |
 | [`Rules-Contexto.md`](../Rules/Rules-Contexto.md) | 8 | 4 | 4 |
@@ -127,7 +128,7 @@ esta versión cada uno lleva su **marca de detección**: `[enumerable]` si un gu
 | [`Mesa-Rules.md`](../Rules/Mesa-Rules.md) | 14 | 8 | 6 |
 | [`Rules-UX-UI-DX.md`](../Rules/Rules-UX-UI-DX.md) | 25 | 12 | 13 |
 | [`Expediente-Rules.md`](../Rules/Expediente-Rules.md) | 12 | 6 | 6 |
-| **Total** | **238** | **115** | **123** |
+| **Total** | **241** | **118** | **123** |
 
 **La marca no es decorativa: la consume la compuerta.** Desde la 9.13, `Master-Prompt.md` §10.0 toma como parte de su conjunto de reglas **los anti-patrones `[enumerable]` de la regla de la categoría en curso**, y los evalúa antes de que el audit interprete nada. Los `[interpretativo]` quedan para el audit y para el humano.
 
@@ -223,3 +224,4 @@ regla—. Lo que no corresponde adoptar es la **infraestructura** de DMN, no su 
 | 1.18 | 2026-09-13 | **Tres situaciones nuevas**, por la comprobación 12: **un proyecto de código de otro ecosistema** o una dependencia que toma un artefacto sin referenciarlo (`Intake-Rules.md` §4), **la cadena de herramientas ausente** donde se construye la solución (`Rules-Devops.md` §4.9) y **el sample que no se compila** y hay que poner en el agrupador (`Rules-Examples.md` §3.6). §4 suma **cuatro anti-patrones**: dos `[interpretativo]` de `Rules-Devops.md` (13 → 15) y uno de cada marca de `Rules-Examples.md` (17 → 19); el total pasa de **222 a 226**, con **109** enumerables y **117** interpretativos, y el recuento en prosa de §1 se actualiza con su fuente. Sube minor. |
 | 1.19 | 2026-09-13 | **Cuatro situaciones nuevas**, por la comprobación 12 (framework 13.18, reporte `31`): **abrir un expediente de caso**, **asentar una aprobación dada por conversación**, **la compuerta S2** y **la mesa antes de la detención**. **§4 suma `Expediente-Rules.md`**: doce anti-patrones, seis `[enumerable]` y seis `[interpretativo]`, contados sobre su §7; el total pasa de **226 a 238** (**115** enumerables, **123** interpretativos). | Intervención del reporte `31` |
 | 1.20 | 2026-09-16 | **§3 suma tres situaciones** (framework 13.20, expediente `0003` del framework): el cambio de alcance posterior al handoff, la reintegración de un cambio aplicado y el código que contradice un ADR. Medido: ninguna fila del catálogo ruteaba «cambió el alcance después del handoff», y quien seguía la cita del orquestador llegaba a una sección sin evento. |
+| 1.21 | 2026-12-11 | **§3 suma una situación** (framework 13.24, expediente `0005` del framework): un pedido o un requisito contradice un ADR `Aceptado`. **§4**: `Rules-Arquitectura-Tecnica.md` pasa de 11 a **14** anti-patrones, con tres `[enumerable]` nuevos, contados sobre su §4.7; el total pasa de **238 a 241** (**118** enumerables, **123** interpretativos). |

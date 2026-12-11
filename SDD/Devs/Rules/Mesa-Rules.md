@@ -3,7 +3,7 @@
 **Carpeta target:** `SDD/Docs/Audit/` del repositorio destino
 **Nivel de aplicación (`Vocabulario-Rules.md` §4 R3):** Framework
 **Agente target:** los orquestadores de reanudación y de migración, y AG-00970 (Presidente de mesa) en tiempo de ejecución
-**Versión de las reglas:** 1.6
+**Versión de las reglas:** 1.7
 
 ---
 
@@ -571,7 +571,20 @@ casos en los que la respuesta es no**. Fuera de esta lista, la mesa resuelve y r
 aditivo —no toca un contrato público, un esquema persistido con datos, la arquitectura de capas ni el objetivo
 declarado—, cuya reversión entra en una línea, sin riesgo para el objetivo y sin efecto externo **no entra en los
 disparadores 3 ni 7**. Un ADR propio del producto que choca con ese cambio se supera, acota o ratifica con un
-**ADR consecuente** que la mesa escribe `Aceptado` por la delegación vigente y declara en la resolución.
+**ADR consecuente** que la mesa incluye en su plan en `Propuesto` y declara en la resolución: rige por la
+delegación vigente cuando se confirma o cuando vence el aviso de derogación de `Master-Prompt.md` §8.1.
+
+**Un ADR vigente no es un disparador, y la mesa tampoco lo pasa por alto.** Cuando el requisito que la mesa trata
+—el del pedido, o uno que la propia mesa formula— contradice un ADR `Aceptado`, la mesa no lo rechaza por eso ni
+lo resuelve sin nombrarlo. Su propuesta lee el ADR y su motivo. Su plan incluye el ADR nuevo que lo deroga o lo
+enmienda, con los motivos heredados (`Rules-Arquitectura-Tecnica.md` §3.7). Y su resolución lleva el aviso de
+derogación de `Master-Prompt.md` §8.1, una sola vez y con su vencimiento. Quién confirma lo dice la tabla de esa
+sección: si el pedido foliado del Product Owner ya nombra el ADR o declara conocer la decisión anterior, el pedido
+es la confirmación; si el cambio no cae en ningún disparador de la lista de abajo, rige la delegación, al
+confirmarse o al vencer; si cae en uno, el aviso viaja adentro de esa escalada, lo cita, y la espera es por él.
+Quién firmó el ADR anterior no cambia la fila. El veto que una mesa anterior asentó en un ADR es un motivo que la
+mesa nueva tiene que responder con uno de los tres tratamientos. No es una decisión cerrada que le impida decidir,
+salvo que el contrato de entrada lo traiga como tal (disparador 7). La transición de estados no la hace la mesa.
 
 | # | Disparador | Familia de detención del método |
 | --- | --- | --- |
@@ -726,3 +739,4 @@ Insumos: {{LISTA}}, `Vocabulario-Rules.md`, y el contrato de entrada de la mesa.
 | 1.4 | 2026-09-13 | **La mesa convive con el expediente de caso** (framework 13.18, reporte `31`). **§2.2 punto 1**: si el caso tiene expediente, la cabecera nombra su carpeta, y el expediente folia el registro por `ruta@commit` sin copiarlo. **§7.1**: la respuesta del humano a una escalada se asienta con su literal, con la forma de testimonio de `Expediente-Rules.md` §3.3, que la vuelve aprobación registrada de D9. **§8, criterio 1**: en el framework, que no tiene `SDD/Docs/`, el registro es el expediente; sin eso el criterio daba falso en el único repositorio donde se corrió una mesa sin destino. Sube **minor**: un registro ya emitido sigue cumpliendo. | Intervención del reporte `31` |
 | 1.5 | 2026-09-16 | **La mesa declara la reintegración y no absuelve desvíos con el código** (framework 13.20, expediente `0003` del framework). **§6.1**: una cita del código que contradice un ADR cerrado del contrato es deriva mayor, no defecto documental; el parche va al código o a un ADR nuevo, nunca a reescribir el ADR. **§6.6**: cada parche `APLICAR` nombra el artefacto de especificación que altera; la resolución lleva la fila `Reintegra` de `Root-Rules.md` §14.4 y la ejecuta quien aplica, como último tramo. **§6.7**: el bloque de cierre cita esa fila. **§7 disparador 3**: en una mesa a pedido cuyo pedido foliado es el cambio de alcance, el pedido es el arbitraje y el ciclo no se bloquea. Medido: de cuatro mesas de un destino, una escribió el bloque de cierre y cuatro la resolución —por eso la declaración va en la resolución—; dos diseñaron cambios de alcance pedidos por el Product Owner y con la letra de la 1.4 habrían quedado bloqueadas. Sube **minor**: un registro emitido bajo la 1.4 sigue cumpliendo. | Expediente 0003 del framework |
 | 1.6 | 2026-10-27 | **La prueba de materialidad va antes de la lista** (mesa de lógica de decisión, despacho X01; casos C01, C02, C14 y C17 del corpus D02). **§7:** prueba de materialidad y ADR consecuente; disparador 3 «estructural»; disparador 6 sólo entre irreversibles; disparador 5 suma producción, organización ajena y credenciales; disparadores 8, 9 (acotado) y 10 (obstáculo en el momento). Sube **minor**: una escalada emitida bajo la 1.5 sigue siendo válida. | Mesa de lógica de decisión, 2026-10-27 |
+| 1.7 | 2026-12-11 | **§7: un ADR vigente no es un disparador, y la mesa tampoco lo pasa por alto** (framework 13.24, expediente `0005` del framework). El requisito que contradice un ADR `Aceptado` lleva al plan un ADR nuevo que lo deroga o lo enmienda con los motivos heredados, y a la resolución el aviso de derogación de `Master-Prompt.md` §8.1, una sola vez y con vencimiento. **El ADR consecuente deja de escribirse `Aceptado` en el acto**: nace `Propuesto` y rige por delegación al confirmarse o al vencer el aviso. La lista de disparadores no cambia. Sube **minor**: una escalada emitida bajo la 1.6 sigue siendo válida. | Expediente 0005 del framework |

@@ -1,0 +1,46 @@
+Método: guion de la presidencia que extrae cada bloque «reemplazar» de la actuación 003 y lo busca literal en el árbol; para cada «agregar después de la línea N», muestra la línea ancla
+Base: `IA.SDD` `31dcdc3` (13.23), propuesta de la actuación 003 antes del anexo
+Fecha-hora: 2026-12-11 15:29 -0300 · Quién: presidente de mesa
+
+C-RA-01 | SDD/Devs/Rules/Rules-Arquitectura-Tecnica.md | reemplazar | OK
+C-RA-02 | SDD/Devs/Rules/Rules-Arquitectura-Tecnica.md | reemplazar | OK
+C-RA-03 | SDD/Devs/Rules/Rules-Arquitectura-Tecnica.md | ancla 154 | Para los ADR aplica una regla diferente y crítica: nunca se versionan en el mismo archivo.
+C-RA-04 | SDD/Devs/Rules/Rules-Arquitectura-Tecnica.md | reemplazar | OK
+C-RA-05 | SDD/Devs/Rules/Rules-Arquitectura-Tecnica.md | reemplazar | OK
+C-RA-06 | SDD/Devs/Rules/Rules-Arquitectura-Tecnica.md | reemplazar | OK
+C-RA-07 | SDD/Devs/Rules/Rules-Arquitectura-Tecnica.md | ancla 246 | | ADR-00002 | <Nombre> | <Categoría> | Superado por ADR-00005 | YYYY-MM-DD |
+C-RA-08 | SDD/Devs/Rules/Rules-Arquitectura-Tecnica.md | ancla 263 | | Tests previstos | <referencia tentativa a 08> |
+C-RA-09 | SDD/Devs/Rules/Rules-Arquitectura-Tecnica.md | reemplazar | OK
+C-RA-10 | SDD/Devs/Rules/Rules-Arquitectura-Tecnica.md | ancla 279 | | Casing inconsistente en ADRs | Rompe automatizaciones | Forzar Título-Con-Guiones estric
+C-RA-11 | SDD/Devs/Rules/Rules-Arquitectura-Tecnica.md | reemplazar | OK
+C-RA-12 | SDD/Devs/Rules/Rules-Arquitectura-Tecnica.md | ancla 332 | - ¿El índice `Decisiones-Arquitectura.md` refleja todas las ADRs con su estado real?
+C-RA-13 | SDD/Devs/Rules/Rules-Arquitectura-Tecnica.md | reemplazar | OK
+C-RA-14 | SDD/Devs/Rules/Rules-Arquitectura-Tecnica.md | reemplazar | OK
+C-RA-15 | SDD/Devs/Rules/Rules-Arquitectura-Tecnica.md | ancla 538 | | 4.6 | 2026-09-13 | **§4.8 declara la clase de cada arista del grafo de dependencias** —r
+C-MP-01 | SDD/Devs/Orchestrator/Master-Prompt.md | reemplazar | OK
+C-MP-02 | SDD/Devs/Orchestrator/Master-Prompt.md | reemplazar | OK
+C-MP-03 | SDD/Devs/Orchestrator/Master-Prompt.md | reemplazar | OK
+C-MP-04 | SDD/Devs/Orchestrator/Master-Prompt.md | ancla 1065 |     Corregido:   {{defectos propios detectados y corregidos, o "ninguno"}}
+C-MP-05 | SDD/Devs/Orchestrator/Master-Prompt.md | ancla 1101 | **Ante un problema que no se resuelve con el árbol, primero la mesa y después la pregunta.
+C-MP-06 | SDD/Devs/Orchestrator/Master-Prompt.md | ancla 1757 |   Especificación: {{reintegrada: identificadores tocados por categoría | no altera el comp
+C-MP-07 | SDD/Devs/Orchestrator/Master-Prompt.md | ancla 1761 | ```
+C-MP-08 | SDD/Devs/Orchestrator/Master-Prompt.md | ancla 1974 | | Reintegración | La vuelta a la especificación —02, 03, 05, 06 y la fuente de alcance— de
+C-MP-09 | SDD/Devs/Orchestrator/Master-Prompt.md | ancla 2045 | | 8.22 | 2026-10-27 | **§9: prueba de materialidad antes de detener** (mesa de lógica de d
+C-MP-10 | SDD/Devs/Orchestrator/Master-Prompt.md | reemplazar | OK
+C-RR-01 | SDD/Devs/Rules/Root-Rules.md | reemplazar | OK
+C-RR-02 | SDD/Devs/Rules/Root-Rules.md | reemplazar | OK
+C-RR-03 | SDD/Devs/Rules/Root-Rules.md | ancla 881 | duplica.
+C-RR-04 | SDD/Devs/Rules/Root-Rules.md | ancla 989 | | 8.9 | 2026-09-16 | **§14 nueva, «Reintegración de un cambio posterior al handoff»** (fra
+C-MR-01 | SDD/Devs/Rules/Mesa-Rules.md | reemplazar | OK
+C-MR-02 | SDD/Devs/Rules/Mesa-Rules.md | ancla 574 | **ADR consecuente** que la mesa escribe `Aceptado` por la delegación vigente y declara en 
+C-MR-03 | SDD/Devs/Rules/Mesa-Rules.md | ancla 728 | | 1.6 | 2026-10-27 | **La prueba de materialidad va antes de la lista** (mesa de lógica de
+C-RE-01 | SDD/Devs/Orchestrator/Master-Prompt-Reanudacion.md | reemplazar | OK
+C-RE-02 | SDD/Devs/Orchestrator/Master-Prompt-Reanudacion.md | ancla 153 |    reanudación no reintegra nada: lo que falte va a la mesa de §3.1 como cualquier diverge
+C-RE-03 | SDD/Devs/Orchestrator/Master-Prompt-Reanudacion.md | ancla 424 |   sostiene.
+C-RE-04 | SDD/Devs/Orchestrator/Master-Prompt-Reanudacion.md | ancla 575 | | 1.15 | 2026-09-16 | **R0 paso 4 lee los expedientes resueltos sin reintegrar y R1 los li
+C-CC-01 | SDD/Devs/Rules/Catalogo-De-Criterios.md | reemplazar | OK
+C-CC-02 | SDD/Devs/Rules/Catalogo-De-Criterios.md | ancla 49 | | **El código contradice un ADR `Aceptado`** | Si es defecto del documento o deriva mayor,
+C-CC-03 | SDD/Devs/Rules/Catalogo-De-Criterios.md | reemplazar | OK
+C-CC-04 | SDD/Devs/Rules/Catalogo-De-Criterios.md | reemplazar | OK
+C-CC-05 | SDD/Devs/Rules/Catalogo-De-Criterios.md | ancla 225 | | 1.20 | 2026-09-16 | **§3 suma tres situaciones** (framework 13.20, expediente `0003` del
+reemplazar: 20 fallas: 0

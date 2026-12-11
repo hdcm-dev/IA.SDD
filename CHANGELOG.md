@@ -3,6 +3,57 @@
 Todos los cambios relevantes de este repositorio (`IA.SDD`) se documentan acá.
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
+## [13.24] - 2026-12-11
+
+**Una ADR nueva contradecía a una vigente sin nombrarla, y el pedido que las enfrentó volvió a quien lo hizo como si necesitara permiso.** En un destino, un ADR nuevo, todavía `Propuesto` y ya implementado en una rama, cambiaba una regla sin nombrar al ADR vigente que contradecía, que asentaba el veto de una mesa anterior. Y cuando el Product Owner pidió lo contrario del veto, su pedido se le presentó como «el choque». El Product Owner pidió que la regla quede en el framework. Un requisito —suyo, de un agente o de una mesa— lleva a una propuesta y a un ADR nuevo que deroga al anterior y ajusta los relacionados. El anterior no se borra. Y ante la contradicción se avisa una vez, sin vetar y sin callar. Expediente `Expedientes/0005-Derogacion-De-ADR-Y-Aviso-Unico/`. Nota de coherencia: `SDD/Devs/Guides/Coherencia-Derogacion-De-ADR.md`. El conjunto superado (13.23) queda en `_legacy/13.23/`.
+
+Sube **minor**: el estado `Superado por ADR-YY` no cambia de nombre, las secciones del ADR siguen siendo diez, y lo nuevo alcanza sólo a los ADR que llevan el renglón `Origen del requisito`, obligatorio desde esta versión.
+
+### Agregado
+
+- `SDD/Devs/Guides/Coherencia-Derogacion-De-ADR.md` **1.0**.
+- `Expedientes/0005-Derogacion-De-ADR-Y-Aviso-Unico/`.
+
+### Cambiado
+
+- `SDD/Devs/Rules/Rules-Arquitectura-Tecnica.md` 4.6 → **4.7**: §3.7 nueva, derogación y enmienda de una ADR.
+  - La cadena requisito → propuesta → ADR nueva → derogación, con el requisito de cualquier origen. §3.4 y el prompt del subagente dicen qué cuenta como motivación en cada uno.
+  - Dos verbos: derogar (la anterior queda `Superado por ADR-YY`) y enmendar (queda `Aceptado, enmendado por`, con la lista de las que la enmiendan).
+  - La ADR nueva nace siempre `Propuesto`. La transición de estados la hace el orquestador.
+  - El motivo de lo que cae es condición de la nueva, ya no aplica por un hecho que cambió, o lo descarta quien decide, con su literal.
+  - §3.3 y §4.3 punto 10: las ediciones permitidas a una ADR aceptada pasan de una a tres, todas sobre el estado; el cuerpo sigue intocable.
+  - Dos tablas tipo, tres anti-patrones y seis criterios de aceptación.
+- `SDD/Devs/Orchestrator/Master-Prompt.md` 8.22 → **8.23**: §8.1 suma el aviso de derogación. Antes de aplicar un requisito se lee el índice de los ADR vigentes y se asienta `Leídas: n de N`. El aviso lleva vencimiento; al vencer decide la reversibilidad. El cierre de unidad y §12.1 T4 suman la línea `Derogaciones`. §7.0 suma el aviso sin confirmar al registro de decisiones pendientes. §15 suma tres términos.
+- `SDD/Devs/Rules/Root-Rules.md` 8.9 → **8.10**: §14.2, el cambio posterior al handoff que contradice un ADR vigente.
+- `SDD/Devs/Rules/Mesa-Rules.md` 1.6 → **1.7**: §7, un ADR vigente no es un disparador; el ADR consecuente nace `Propuesto`.
+- `SDD/Devs/Orchestrator/Master-Prompt-Reanudacion.md` 1.15 → **1.16**: R0 lista las derogaciones a medias y los avisos vencidos.
+- `SDD/Devs/Rules/Catalogo-De-Criterios.md` 1.20 → **1.21**: una situación nueva; el total de anti-patrones pasa de 238 a **241**.
+- `Conocimiento/Knowledge-Excepcion-A-Un-Conocimiento.md` 1.1 → **1.2**: §4, rama de la regla. El ADR consecuente deroga o enmienda al que cede, nace `Propuesto` y pasa a `Aceptado` al confirmarse o al vencer el aviso. Es propio del framework (se versiona acá), y por eso se alinea en esta misma versión.
+
+### Sin cambios, y por qué se dice
+
+- `Conocimiento/Knowledge-Logica-De-Decision.md` sigue en **1.0**, y **difiere de la norma en un punto**: su §3.2 deja la decisión consecuente `Aceptada` en el acto, y la norma la deja `Propuesto` hasta que se confirma o vence el aviso. Manda la regla (`Master-Prompt.md` §6). La diferencia y el pedido de cambio a su fuente están en la nota de coherencia, §5.
+
+### Impacto sobre destinos existentes
+
+**Renombres de artefacto**
+
+| Nombre anterior | Nombre vigente | Naturaleza |
+| --- | --- | --- |
+| — | — | Ninguno. El estado `Superado por ADR-YY` se conserva |
+
+**Secciones movidas o partidas**
+
+| Documento | Sección anterior | Destino vigente |
+| --- | --- | --- |
+| — | — | Ninguna |
+
+**Campos bloqueantes nuevos**
+
+| Documento | Campo | Regla que lo exige |
+| --- | --- | --- |
+| — | — | Ninguno sobre lo ya emitido. Los ADR que el destino escriba bajo esta versión llevan el renglón `Origen del requisito`, y con él la tabla de relación y, si derogan o enmiendan, los motivos heredados (`Rules-Arquitectura-Tecnica.md` §3.7 y §6). El destino adopta con el primer ADR que lo lleva |
+
 ## [13.23] - 2026-10-27
 
 **Una mesa le llevó al Product Owner trece preguntas, y once se contestaban midiendo el cambio.** La mesa de lógica de decisión, pedida por el Product Owner el 2026-10-27, agrega el análisis previo a elevar. Nota de coherencia: `SDD/Devs/Guides/Coherencia-Logica-De-Decision.md`. El conjunto superado (13.22) queda en `_legacy/13.22/`.
