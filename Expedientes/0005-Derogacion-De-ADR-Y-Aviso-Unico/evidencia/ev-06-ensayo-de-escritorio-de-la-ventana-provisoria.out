@@ -1,0 +1,32 @@
+Método: ensayo de escritorio del caso F3-8 sobre el texto normativo: qué insumo tiene el sensado de deriva, y el audit de fase, para saber que hay un aviso de derogación abierto
+Comando: grep -n sobre `Deriva-Rules.md` y `Master-Prompt.md` (las líneas de abajo, cada una con su patrón)
+Base: `IA.SDD` `9342b39` (13.24) · Fecha-hora: 2026-12-11 20:07 -0300 · Quién: presidente de mesa
+
+## 1. Deriva-Rules.md: menciones de la fila del aviso, de lo provisorio y de los estados del ADR
+Decisiones-Pendientes: 0
+aviso: 0
+provisori: 0
+Propuesto: 0
+Superado: 0
+Rechazado: 0
+
+## 2. Deriva-Rules.md §2.3: los estados posibles de una fila de la matriz
+126:| Estado | `Sin verificar`, `Conforme`, `Deriva menor`, `Deriva mayor` |
+
+## 3. Deriva-Rules.md §3: la fila de la dimensión «decisión de arquitectura», columna de deriva mayor (recorte)
+164: El sistema contradice lo que un ADR `Aceptado` fija y que la sonda observa: el render mode declarado por página o en el enrutador, un registr …
+
+## 4. Master-Prompt.md §8.1: la oración que ampara lo provisorio y su cita
+1148:Mientras la fila del aviso esté abierta, lo aplicado sobre el ADR nuevo no es deriva mayor** (§10)
+
+## 5. Master-Prompt.md §10 (líneas 1303 a la siguiente sección): menciones del aviso o de lo pendiente
+Decisiones-Pendientes: 0
+aviso de derogación: 0
+provisori: 0
+Derogaciones: 0
+
+## 6. Master-Prompt.md §8.1: la transición, el rechazo y la cuarta fila (recortes)
+1150:La transición la hace el orquestador, y una sola vez
+1150:el nuevo pasa a `Rechazado` con ese literal
+1144:La espera es por el disparador
+1146:nunca porque el ADR anterior lo impida

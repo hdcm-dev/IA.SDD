@@ -1,0 +1,42 @@
+Método: las cuatro búsquedas de `Rules-Arquitectura-Tecnica.md` §3.7, corridas por `ev-04` sobre el registro del destino de origen en su estado previo a la corrección, con dos entradas: la ADR del veto sola, y lo que encontró la lectura por objeto en su fase B
+Comando: python3 -I ev-04-busquedas-de-la-tabla-de-relacion.py <registro> <adr-nueva> <arquitectura> <entrada> 8,29,32,33,36 (insumos en sólo lectura, fuera del repositorio)
+Base: `IA.SDD` `9342b39` (13.24); registro del destino en su versión previa a la corrección · Fecha-hora: 2026-12-11 20:09 -0300 · Quién: presidente de mesa
+
+### Entrada: 33
+Registro: 38 ADR con cuerpo; 31 en la tabla resumen
+Aceptado por la tabla resumen: 28; por los cuerpos: 36
+Aceptado con cuerpo y sin fila en la tabla resumen: ADR-29, ADR-30, ADR-31, ADR-32, ADR-33, ADR-34, ADR-35, ADR-36
+Entrada de la búsqueda 1 (de la lectura por objeto): ADR-33
+
+B1 ADR-33: la citan ninguna · cita a ninguna
+B2: motivos de la nueva y de lo que cae: 0 identificadores · candidatas ninguna
+B3: menciones de «ADRs que lo gobiernan» o «ADR relacionada» en la arquitectura: 0 · sin insumo
+B4: columna Categoría en la tabla resumen: no · sin insumo
+
+Referencia (lo que la corrección real tocó): ADR-08, ADR-29, ADR-32, ADR-33, ADR-36
+  ADR-08: en la tabla resumen sí · lo trae ninguna búsqueda
+  ADR-29: en la tabla resumen no · lo trae ninguna búsqueda
+  ADR-32: en la tabla resumen no · lo trae ninguna búsqueda
+  ADR-33: en la tabla resumen no · lo trae entrada de B1
+  ADR-36: en la tabla resumen no · lo trae ninguna búsqueda
+
+### Entrada: 33,32,29,36
+Registro: 38 ADR con cuerpo; 31 en la tabla resumen
+Aceptado por la tabla resumen: 28; por los cuerpos: 36
+Aceptado con cuerpo y sin fila en la tabla resumen: ADR-29, ADR-30, ADR-31, ADR-32, ADR-33, ADR-34, ADR-35, ADR-36
+Entrada de la búsqueda 1 (de la lectura por objeto): ADR-29, ADR-32, ADR-33, ADR-36
+
+B1 ADR-33: la citan ninguna · cita a ninguna
+B1 ADR-32: la citan ninguna · cita a ninguna
+B1 ADR-29: la citan ADR-22, ADR-25 · cita a ADR-04, ADR-11, ADR-24, ADR-25, ADR-40
+B1 ADR-36: la citan ninguna · cita a ninguna
+B2: motivos de la nueva y de lo que cae: 0 identificadores · candidatas ninguna
+B3: menciones de «ADRs que lo gobiernan» o «ADR relacionada» en la arquitectura: 0 · sin insumo
+B4: columna Categoría en la tabla resumen: no · sin insumo
+
+Referencia (lo que la corrección real tocó): ADR-08, ADR-29, ADR-32, ADR-33, ADR-36
+  ADR-08: en la tabla resumen sí · lo trae ninguna búsqueda
+  ADR-29: en la tabla resumen no · lo trae entrada de B1
+  ADR-32: en la tabla resumen no · lo trae entrada de B1
+  ADR-33: en la tabla resumen no · lo trae entrada de B1
+  ADR-36: en la tabla resumen no · lo trae entrada de B1
