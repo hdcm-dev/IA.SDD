@@ -1,0 +1,71 @@
+Comando: `python3 -I ev-02-aplicar-propuesta-y-anexo.py <árbol> --escribir` sobre un árbol extraído con `git archive 31dcdc3 SDD`
+Base: `IA.SDD` `31dcdc3` (13.23); los seis archivos resultantes son idénticos (`cmp`) a los de la rama de la construcción
+Fecha-hora: 2026-12-11 · Quién: presidente de mesa, como implementador
+
+sustituye C-RA-02
+nuevo C-RA-16
+sustituye C-RA-03
+sustituye C-RA-06
+sustituye C-RA-08
+sustituye C-RA-10
+sustituye C-RA-12
+sustituye C-RA-13
+sustituye C-RA-14
+sustituye C-RA-15
+sustituye C-MP-03
+sustituye C-MP-04
+sustituye C-MP-05
+sustituye C-MP-06
+sustituye C-MP-08
+sustituye C-MP-09
+sustituye C-MR-02
+sustituye C-MR-03
+sustituye C-RE-02
+quitado C-RE-03
+sustituye C-RE-04
+sustituye C-CC-03
+sustituye C-CC-04
+sustituye C-CC-05
+C-CC-05 SDD/Devs/Rules/Catalogo-De-Criterios.md líneas 226-225 -> 1 líneas
+C-CC-04 SDD/Devs/Rules/Catalogo-De-Criterios.md líneas 130-130 -> 1 líneas
+C-CC-03 SDD/Devs/Rules/Catalogo-De-Criterios.md líneas 115-115 -> 1 líneas
+C-CC-02 SDD/Devs/Rules/Catalogo-De-Criterios.md líneas 50-49 -> 1 líneas
+C-CC-01 SDD/Devs/Rules/Catalogo-De-Criterios.md líneas 7-7 -> 1 líneas
+C-CC-01 SDD/Devs/Rules/Catalogo-De-Criterios.md líneas 5-5 -> 1 líneas
+C-MP-09 SDD/Devs/Orchestrator/Master-Prompt.md líneas 2046-2045 -> 1 líneas
+C-MP-08 SDD/Devs/Orchestrator/Master-Prompt.md líneas 1975-1974 -> 3 líneas
+C-MP-07 SDD/Devs/Orchestrator/Master-Prompt.md líneas 1762-1761 -> 2 líneas
+C-MP-06 SDD/Devs/Orchestrator/Master-Prompt.md líneas 1758-1757 -> 1 líneas
+C-MP-05 SDD/Devs/Orchestrator/Master-Prompt.md líneas 1102-1101 -> 51 líneas
+C-MP-04 SDD/Devs/Orchestrator/Master-Prompt.md líneas 1066-1065 -> 1 líneas
+C-MP-03 SDD/Devs/Orchestrator/Master-Prompt.md líneas 1025-1029 -> 7 líneas
+C-MP-10 SDD/Devs/Orchestrator/Master-Prompt.md líneas 625-627 -> 4 líneas
+C-MP-02 SDD/Devs/Orchestrator/Master-Prompt.md líneas 509-509 -> 1 líneas
+C-MP-01 SDD/Devs/Orchestrator/Master-Prompt.md líneas 4-4 -> 1 líneas
+C-MR-03 SDD/Devs/Rules/Mesa-Rules.md líneas 729-728 -> 1 líneas
+C-MR-02 SDD/Devs/Rules/Mesa-Rules.md líneas 570-574 -> 18 líneas
+C-MR-01 SDD/Devs/Rules/Mesa-Rules.md líneas 6-6 -> 1 líneas
+C-RA-15 SDD/Devs/Rules/Rules-Arquitectura-Tecnica.md líneas 539-538 -> 1 líneas
+C-RA-14 SDD/Devs/Rules/Rules-Arquitectura-Tecnica.md líneas 488-489 -> 3 líneas
+C-RA-13 SDD/Devs/Rules/Rules-Arquitectura-Tecnica.md líneas 351-351 -> 7 líneas
+C-RA-12 SDD/Devs/Rules/Rules-Arquitectura-Tecnica.md líneas 333-332 -> 2 líneas
+C-RA-11 SDD/Devs/Rules/Rules-Arquitectura-Tecnica.md líneas 330-330 -> 1 líneas
+C-RA-10 SDD/Devs/Rules/Rules-Arquitectura-Tecnica.md líneas 280-279 -> 3 líneas
+C-RA-09 SDD/Devs/Rules/Rules-Arquitectura-Tecnica.md líneas 276-276 -> 1 líneas
+C-RA-08 SDD/Devs/Rules/Rules-Arquitectura-Tecnica.md líneas 264-263 -> 19 líneas
+C-RA-07 SDD/Devs/Rules/Rules-Arquitectura-Tecnica.md líneas 247-246 -> 1 líneas
+C-RA-06 SDD/Devs/Rules/Rules-Arquitectura-Tecnica.md líneas 205-206 -> 2 líneas
+C-RA-05 SDD/Devs/Rules/Rules-Arquitectura-Tecnica.md líneas 197-199 -> 3 líneas
+C-RA-04 SDD/Devs/Rules/Rules-Arquitectura-Tecnica.md líneas 170-170 -> 1 líneas
+C-RA-03 SDD/Devs/Rules/Rules-Arquitectura-Tecnica.md líneas 155-154 -> 39 líneas
+C-RA-16 SDD/Devs/Rules/Rules-Arquitectura-Tecnica.md líneas 139-139 -> 1 líneas
+C-RA-02 SDD/Devs/Rules/Rules-Arquitectura-Tecnica.md líneas 132-133 -> 2 líneas
+C-RA-01 SDD/Devs/Rules/Rules-Arquitectura-Tecnica.md líneas 7-7 -> 1 líneas
+C-RE-04 SDD/Devs/Orchestrator/Master-Prompt-Reanudacion.md líneas 576-575 -> 1 líneas
+C-RE-02 SDD/Devs/Orchestrator/Master-Prompt-Reanudacion.md líneas 154-153 -> 7 líneas
+C-RE-01 SDD/Devs/Orchestrator/Master-Prompt-Reanudacion.md líneas 4-4 -> 1 líneas
+C-RR-04 SDD/Devs/Rules/Root-Rules.md líneas 990-989 -> 1 líneas
+C-RR-03 SDD/Devs/Rules/Root-Rules.md líneas 882-881 -> 2 líneas
+C-RR-02 SDD/Devs/Rules/Root-Rules.md líneas 876-876 -> 1 líneas
+C-RR-01 SDD/Devs/Rules/Root-Rules.md líneas 7-7 -> 1 líneas
+cambios: 41 archivos: 6

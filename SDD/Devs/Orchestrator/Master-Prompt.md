@@ -1,7 +1,7 @@
 # Master prompt SDD — Orquestador del producto
 
 **Archivo:** `Master-Prompt.md`
-**Versión:** 8.22
+**Versión:** 8.23
 **Idioma:** Español rioplatense neutro técnico
 **Modo:** plan-then-confirm con subagentes + audit independiente
 **Prerequisitos:** `SDD/Intake/PRODUCT-INTAKE-<Slug-Producto>.md` completo. El `PRODUCT-MANIFEST` lo deriva el orquestador del intake durante la fase de validación (§3); no es un insumo a completar a mano.
@@ -506,7 +506,7 @@ Un caso que no es el mismo y conviene no confundir: cuando el destino ya tiene u
 | `AGENTS.md` | Se regenera completo desde `Contrato-Agentes.md` en cada corrida (§7.2). El artefacto versionado y archivable es el contrato |
 | `CHANGELOG.md` | Es acumulativo: su historia es su propio contenido y no tiene estado superado |
 | Superficies y assets de la maqueta | Se versionan con el repositorio (`Maqueta-Rules.md` §2.3) |
-| ADR | Nunca se versionan en el mismo archivo; la anterior queda en `Adrs/` con estado `Superado por ADR-YY` (`Rules-Arquitectura-Tecnica.md` §3.6) |
+| ADR | Nunca se versionan en el mismo archivo; el que otro deroga queda en `Adrs/` con estado `Superado por ADR-YY`, y el que otro enmienda, con `Aceptado, enmendado por ADR-YY` (`Rules-Arquitectura-Tecnica.md` §3.6 y §3.7) |
 | Campo `evidencia` de los contratos `VER-XXXXX` | Se sobrescribe con la salida de la corrida en curso y la anterior no se conserva, porque lo que la afirmación sostiene es el estado presente (§7.2) |
 
 **Sobre lo ya archivado.** Un archivo que ya vive en un `_legacy/` no se toca nunca más: ni sus enlaces, ni su estado, ni su nombre. Un registro que se corrige después deja de ser un registro, y etiquetar con una versión un archivo cuyo contenido no se verificó es una afirmación sin evidencia que viola D9.
@@ -624,7 +624,8 @@ propio, fuera de los documentos que la originan:
   tanto, y su estado.
 - Entran: ambigüedades de §9 que el humano difirió, extensiones de conjunto cerrado sin arbitrar,
   referencias pendientes de `Root-Rules.md` §12.1 todavía abiertas, apartamientos propuestos sin ADR
-  emitido y hallazgos aguas arriba de §10 sin corregir en su origen.
+  emitido, avisos de derogación sin confirmar (§8.1) y hallazgos aguas arriba de §10 sin corregir en
+  su origen.
 
 **El orquestador lo exhibe al cerrar cada fase**, junto con el informe de audit, y no solo en el
 resumen ejecutivo del handoff de §12, que lo lee de acá. Una decisión pendiente que aparece recién al
@@ -1025,8 +1026,10 @@ Declarado por el agente, sí sería aquel eje con otro nombre.
 **Antes de detener, la prueba de materialidad** (`Conocimiento/Knowledge-Logica-De-Decision.md` §2): ¿es
 aditivo o estructural?, ¿su reversión entra en una línea?, ¿pone en riesgo el objetivo del producto?, ¿de quién
 es la norma que choca?, ¿tiene efecto externo? Lo aditivo, reversible, sin riesgo y sin efecto externo **no
-requiere autoridad del humano**: se resuelve —si choca con un ADR propio, con un ADR consecuente— y se declara en
-la entrega. Lo que sí se detiene sale con propuesta, default que avanza y qué respuesta cambiaría la decisión.
+requiere autoridad del humano**: se resuelve —si choca con un ADR propio, con un ADR consecuente que lo deroga o
+lo enmienda (`Rules-Arquitectura-Tecnica.md` §3.7), que nace `Propuesto` y pasa a `Aceptado` al confirmarse o al
+vencer el aviso de derogación de más abajo— y se declara en la entrega. Lo que sí se detiene sale con propuesta,
+default que avanza y qué respuesta cambiaría la decisión.
 
 **La cita es el criterio, no la intuición.** Un hallazgo que se puede sostener citando archivo y línea
 lo puede cerrar el agente; uno que sólo se puede sostener opinando, no. Verificado en la corrida que lo
@@ -1063,6 +1066,7 @@ CIERRE DE UNIDAD — {{qué se hizo}}
     Alcance:     {{una línea por clase de cambio}}
     Verificado:  {{lo que cierra, con su número}}
     Corregido:   {{defectos propios detectados y corregidos, o "ninguno"}}
+    Derogaciones: {{ADR nuevo → ADR derogado y enmendados; aviso: confirmado por {{quién}} | confirmado por vencimiento | provisorio, vence {{fecha}}; Leídas: {{n}} de {{N}} — o "ninguna; Leídas: {{n}} de {{N}}"}}
 
   DECISIONES PENDIENTES                        ← una por bloque, o "ninguna"
     D{{n}} · {{qué hay que decidir}}
@@ -1099,6 +1103,57 @@ plan escrito antes de tener el estado a la vista **planifica sobre lo que se sup
 ### La mesa antes de la detención, para las familias que preguntan
 
 **Ante un problema que no se resuelve con el árbol, primero la mesa y después la pregunta.** Vale para las dos familias que preguntan —la ambigüedad de §9 y el arbitraje de §7.0— y **no** para la confirmación de un plan ni para el traspaso de §12.1 T4, que se detienen como siempre porque su respuesta es una aprobación y no un análisis. **Lo bloqueante sale en el momento y sin mesa**: el arbitraje de §7.0 y la detención sin cuya respuesta ninguna otra unidad avanza. **Lo que no bloquea** y sobrevive al origen del hecho y a la pregunta previa **va a una mesa de evaluación**, una por fase —en la migración normativa, una por corte de M4—, que junta los tropiezos de ese tramo en lugar de convocar una por problema. Su contrato de entrada (`Mesa-Rules.md` §4) sale de lo que ya hay: la base de la corrida como estado, el último registro de mesa como corpus previo y el lote de tropiezos como decisión por tomar. **Lo que la mesa escala va al lote de §7.0 con su `SI NO RESPONDÉS` y no vuelve a entrar a una mesa**: la mesa no se reconvoca sobre sus propias escaladas. **Por qué:** el humano que pidió esta forma lo dijo así —«cuando te encuentres con un problema, en vez de pararte, arma una mesa adecuada para llegar a una conclusión, evalua realmente si necesitas preguntarme algo»—, y lo medido le da la razón: de cinco detenciones reales, tres tenían respuesta en el árbol, y la pregunta previa sola no las filtró porque se evalúa de a una. Si el caso atraviesa corridas o repositorios, cada paso queda foliado en su expediente (`Expediente-Rules.md`).
+
+### El aviso de derogación: una decisión anterior no veta a una posterior
+
+**Un requisito que contradice un ADR vigente no se rechaza por eso, y tampoco se cumple callando el ADR.** Se avisa **una vez** qué decía, quién lo tomó y por qué. Con la confirmación rige un ADR nuevo que lo deroga, y el motivo del anterior pasa a ser condición del nuevo, o se dice por qué ya no aplica. La mecánica del registro vive en `Rules-Arquitectura-Tecnica.md` §3.7. Acá vive lo que hace el orquestador. Vale para los tres orquestadores y para quien aplique un cambio posterior al handoff (`Root-Rules.md` §14).
+
+**El defecto que corrige tiene dos caras, y las dos se midieron en el mismo caso.** En un destino, quien aplicó un pedido lo implementó en una rama y propuso un ADR que contradecía a otro vigente sin nombrarlo. Después, quien contrastó le presentó al Product Owner su propio pedido como «el choque» y le preguntó si se levantaba el veto de una mesa anterior, como si una decisión vieja tuviera que darle permiso a una nueva. La primera contradice en silencio. La segunda veta. El Product Owner lo dijo así: «no se puede vetar el futuro - como mucho se puede alertar de que eso se veto y porque para producir una reafirmación o confirmación de la nueva decisión».
+
+**Cuándo corre, y cómo se detecta.** Antes de despachar o aplicar un requisito nuevo —un pedido del Product Owner, la respuesta a una detención, el hallazgo de un agente, la resolución de una mesa, un incremento—, el orquestador lee el índice completo de los ADR `Aceptado` del ámbito, una línea por ADR. El ámbito es la unidad de entrega que el requisito toca y el nivel producto. Abre la sección Decisión de los que tocan el mismo objeto que el requisito: el mismo componente, contrato, dato o política. Y deja asentado `Leídas: n de N` —n los que abrió, N el total de `Aceptado`— en la línea `Derogaciones` de la entrega, también cuando no encontró nada. Las cuatro búsquedas de `Rules-Arquitectura-Tecnica.md` §3.7 vienen después: arman la tabla de relación del ADR nuevo, cuando ya está escrito. Si algún ADR leído decide lo contrario:
+
+1. **No rechaza ni detiene por eso.** El ADR anterior no es una causa de detención. Si el cambio cae además en un disparador que esta sección o `Mesa-Rules.md` §7 ya declaran, se detiene por ese disparador y el aviso viaja adentro de esa detención, como su `QUÉ PASÓ` y su `PROPUESTA`. No son dos consultas.
+2. **No aplica el requisito sin el ADR nuevo.** Despacha a la categoría 05 el ADR que deroga. El subagente lo devuelve siempre en `Propuesto` y no toca al anterior.
+3. **Emite el aviso, una vez**, con este bloque:
+
+```text
+AVISO DE DEROGACIÓN — {{ADR nuevo}} deroga a {{ADR anterior}}
+
+  QUÉ DECÍA             {{la decisión del ADR anterior, cita literal de su sección Decisión}}
+  QUIÉN LA TOMÓ         {{autor y origen del requisito del anterior, y fecha de aceptación; si cita un literal del Product Owner, se transcribe; "no consta" si no lo dice}}
+  POR QUÉ               {{su motivo, cita literal de su Contexto; si asentaba un veto o una condición, se dice}}
+  QUÉ SE PIDE AHORA     {{el requisito nuevo, de quién es y dónde consta: literal, folio, registro de mesa o identificador}}
+  QUÉ PROPONE EL NUEVO  {{la decisión del ADR nuevo, en una o dos líneas}}
+  QUÉ HEREDA            {{por cada motivo: condición del nuevo y cómo se verifica | ya no aplica: el hecho que cambió | descartado por quien decide: su literal}}
+  QUÉ MÁS TOCA          {{ADR enmendados, con «donde decía… rige…» | "ninguno"}}
+  LEÍDAS                {{n}} de {{N}} ADR `Aceptado` del ámbito
+  QUIÉN CONFIRMA        {{según la tabla de abajo; en la última fila, el disparador que detiene, citado}}
+  VENCE                 {{fecha}}
+  SI NO RESPONDÉS       {{qué rige al vencer, por la regla de abajo, y qué no avanza mientras tanto}}
+```
+
+**El vencimiento.** El plazo lo fija la carta o la delegación vigente. Si no lo fijan, vale el que el destino use para sus preguntas con fecha. Si el destino no tiene ninguno, son siete días corridos desde la emisión. Ese número es un default sin caso medido detrás: el destino que tenga su plazo lo reemplaza.
+
+**A quién va, y con qué rige el nuevo.** Depende de dónde nació el requisito y de si hay un disparador que detenga, nunca de quién firmó el ADR anterior:
+
+| Origen del requisito | El aviso | El ADR nuevo pasa a `Aceptado` con |
+| --- | --- | --- |
+| **El Product Owner**, y su pedido ya nombra el ADR o declara conocer la decisión anterior | Va en el cierre de la unidad, como constancia. No lleva vencimiento | El propio pedido, que es la confirmación |
+| **El Product Owner**, y su pedido no lo nombra | Va a él: en el momento si el pedido llegó en la conversación, en el lote de §7.0 si llegó por un artefacto | Su literal, asentado como testimonio (`Mesa-Rules.md` §7.1); la fusión de la entrega, sólo si la fusiona él mismo; o el vencimiento |
+| **Un agente o una mesa**, y el cambio no cae en ningún disparador de esta sección ni de `Mesa-Rules.md` §7 | Va en el cierre de la unidad o en la resolución de la mesa. **No es una pregunta y no bloquea** | La delegación vigente, cuando el humano lo confirma o cuando vence. Nada rige antes de que lo vea o de que pase el plazo |
+| **Un agente o una mesa**, y el cambio cae en un disparador nombrable de esa lista | Va adentro de esa detención o escalada, y cita el disparador | El literal de quien decide. La espera es por el disparador |
+
+**Al vencer sin respuesta decide la reversibilidad, no el ADR anterior.** Vale igual para las tres filas con vencimiento. Si el cambio es reversible y sin efecto externo, rige el nuevo y se asienta «confirmado por vencimiento». Si no es reversible o tiene efecto externo, sigue esperando **por esa causa**, que es una detención por sí misma (`Mesa-Rules.md` §7), y nunca porque el ADR anterior lo impida. Un motivo `descartado por quien decide` no se confirma por vencimiento.
+
+**Mientras tanto, provisorio.** Lo pedido avanza sobre el ADR nuevo en `Propuesto`. Lo provisorio se marca en tres lugares: la fila del aviso en `Decisiones-Pendientes.md` (§7.0), la fila de control de cambios del ADR nuevo —fecha del aviso, a quién fue y cuándo vence— y la línea `Derogaciones` de la entrega. Ningún paso irreversible se apoya en él: una etiqueta, una publicación, datos con pérdida, un contrato publicado, producción. **Mientras la fila del aviso esté abierta, lo aplicado sobre el ADR nuevo no es deriva mayor** (§10): es un cambio declarado que espera. Si al final rige el anterior, se revierte, y lo que no se revierta deja de estar amparado.
+
+**La transición la hace el orquestador, y una sola vez.** En la misma unidad en que asienta la confirmación o el vencimiento: el ADR nuevo pasa a `Aceptado`, el derogado a `Superado por ADR-YY`, cada enmendado suma el calificador, el índice refleja los tres cambios, y los documentos que citaban al derogado se reintegran por `Root-Rules.md` §14. **La fusión no confirma**, con una sola excepción: la segunda fila, cuando fusiona el mismo Product Owner que pidió. En ese caso la entrega ya lleva la transición aplicada, y la fila de control de cambios del ADR nuevo dice «rige con la fusión de esta entrega por quien la pidió»: no depende de una unidad siguiente. En las demás filas la fusión es del humano, como siempre (§12.1 T1), y no cambia el estado de nada. **Si la respuesta es que rige el anterior**, el nuevo pasa a `Rechazado` con ese literal.
+
+**Una vez quiere decir una vez por par de ADR.** Quien encuentre la fila del aviso —otra fase, la reanudación, una mesa— **no vuelve a avisar**: la lista entre las decisiones pendientes, mira si venció y sigue. Un segundo aviso por el mismo par es un defecto del orquestador, del mismo orden que repetir una pregunta ya contestada (`Master-Prompt-Reanudacion.md` §5.1).
+
+**Con `Root-Rules.md` §14.** Una confirmación por vencimiento es un default tomado por silencio: se reintegra por §14.2 como decisión vigente, con su ítem diferido, cuyo evento de cierre es el literal de quien pidió. Esta tabla decide cuándo rige el ADR nuevo. §14.2 y §14.5 deciden qué se le debe a la especificación y con qué nivel se reclama. Si parecen decir cosas distintas sobre un cambio ya aplicado, manda §14, que viaja en todo despacho (`Root-Rules.md` §13).
+
+**Por qué no es una quinta familia de detención.** Una detención espera una decisión. El aviso informa una que ya está tomada, o que se puede tomar por delegación, y le pone fecha. Sólo en la última fila hay una espera, y esa ya era una detención por su disparador.
 
 ### Qué no cambia
 
@@ -1755,10 +1810,13 @@ TRABAJO ENTREGADO — {{UNIDAD}}
   Alcance:     {{qué se tocó, en una línea por clase de cambio}}
   Apartamientos: {{de qué prompt de implementación, ADR o regla vigente se apartó esta unidad, y por qué; o "ninguno"}}
   Especificación: {{reintegrada: identificadores tocados por categoría | no altera el compromiso, clase {{diseño interno | nomenclatura}} por `Rules-Backlog-Tecnico.md` §3.6 | pendiente: tramo N del plan}}
+  Derogaciones: {{ADR nuevo → ADR derogado y enmendados; aviso: confirmado por {{quién}} | confirmado por vencimiento | provisorio, vence {{fecha}}; Leídas: {{n}} de {{N}} — o "ninguna; Leídas: {{n}} de {{N}}"}}
   Sin resolver:{{lo que queda abierto, o "nada"}}
   PR:          {{url}}
   Qué sigue después del merge: {{la fase o el paso concreto}}
 ```
+
+**Apartarse de un ADR vigente no se resuelve en `Apartamientos`.** Esa línea informa. Lo que hace que el registro deje de decir dos cosas es el ADR nuevo que lo deroga o lo enmienda, y va en `Derogaciones` (§8.1).
 
 **«Qué sigue después del merge» no es opcional.** Es lo que evita que el humano, al volver, tenga que
 reconstruir en qué punto estaba: es la misma razón por la que el informe de reanudación lleva su punto
@@ -1972,6 +2030,9 @@ Términos canónicos del orquestador. Cualquier divergencia con estos términos 
 | Vigencia operativa abierta | Estado de un producto que ya pasó el handoff y opera en producción, y cuya fase de construcción (I o J) sigue abierta. No es un valor de D8 ni una fase nueva: nombra la condición bajo la cual una decisión del Product Owner puede cambiar el alcance comprometido sin que ninguna corrida del orquestador esté en curso. Lo gobierna el roadmap para qué sigue, el backlog y el plan de sprint para el trabajo del incremento, y la operación para los incidentes — cada uno con su instrumento ya existente; el estado no crea gobierno nuevo, nombra el momento en que el ya existente no puede darse por descontado (reporte `25`, §5.4). |
 | Evento de cambio de alcance | El hecho, subproducto de un acto ya obligatorio y no uno nuevo a recordar, que dispara la reapertura de `Rules-Backlog-Tecnico.md` §3.6: la entrada de control de cambios que el Product Owner asienta en el `PRODUCT-INTAKE` al registrar una decisión de alcance posterior al handoff. Es el mismo evento para el backlog, el plan de sprint y el roadmap, para que ninguno de los tres quede reabierto por un disparador distinto (reporte `25`, §5.2). |
 | Reintegración | La vuelta a la especificación —02, 03, 05, 06 y la fuente de alcance— de un cambio aplicado al sistema después del handoff, con la clase del cambio, la lista mínima por clase y la declaración de cinco campos de `Root-Rules.md` §14. Tiene dueño (quien aplica), disparo (el evento de cambio de alcance, con sus tres fuentes) y comprobación (§10.0, `Expediente-Rules.md` §6, la reanudación). No es retroactiva. |
+| Derogación | Acto por el que un ADR nuevo deja sin vigencia la decisión entera de uno anterior, nombrándolo. El anterior no se borra ni se reescribe: pasa a `Superado por ADR-YY`. Si lo que cambia es una parte, es una **enmienda**, y el anterior sigue `Aceptado` con el calificador `enmendado por`, que lista los ADR que lo enmiendan. Definición normativa en `Rules-Arquitectura-Tecnica.md` §3.7, que es la fuente; acá no se redefine. |
+| Aviso de derogación | Bloque que el orquestador emite una sola vez, con vencimiento, cuando un requisito contradice un ADR vigente: qué decía, quién lo tomó, por qué, qué propone el nuevo y qué hereda (§8.1). No es una detención: informa, pone fecha y no frena lo que no depende de él. |
+| Motivo heredado | El fundamento de lo que un ADR nuevo deroga o enmienda, citado literal en el nuevo y tratado como condición suya, como «ya no aplica» con el hecho que cambió, o como «descartado por quien decide» con su literal (`Rules-Arquitectura-Tecnica.md` §3.7 y §4.6). |
 
 ---
 
@@ -2043,3 +2104,4 @@ Reglas de versionado:
 **Fin del master-prompt SDD**
 | 8.21 | 2026-09-16 | **La reintegración de un cambio posterior al handoff entra al orquestador** (framework 13.20, expediente `0003` del framework). **§6 y §7** suman a la Fase I el paso «1 bis» que devuelve a 02, 03, 05, 06 y a la fuente de alcance lo que el incremento cambió, por `Root-Rules.md` §14. **§10 acota el P0** «un documento contradice el código» a los documentos que describen el sistema como hecho: una contradicción con un ADR `Aceptado` es deriva mayor con sus dos vías, nunca la reescritura del ADR; la Fase I corre además A13–A15 de `Expediente-Rules.md`. **§10.0** suma las comprobaciones 9 (versión de cabecera = última fila del historial) y 10 (expedientes resueltos reintegrados, por categoría declarada). **§12.1 T3** suma las unidades «tramo de un plan aprobado» e «incremento posterior al handoff»; **T4** suma las líneas `Apartamientos:` y `Especificación:`. **§13.1 y §15** corrigen la cita a `Rules-Backlog-Tecnico.md` §3.4, que nació rota en 13.14 (la política de versionado y su evento viven en §3.6); la fila 8.18 de este historial la conserva como estaba, porque un historial no se reescribe. **§15** suma el término. Sube **minor**: un paso dentro de una fase existente, comprobaciones nuevas y líneas de entrega; ninguna fase nueva ni insumo obligatorio nuevo. | Expediente 0003 del framework |
 | 8.22 | 2026-10-27 | **§9: prueba de materialidad antes de detener** (mesa de lógica de decisión, despacho X01; caso C01 del corpus D02: una mesa elevó la superación de un ADR propio frente a un agregado de documentación aditivo y reversible). Se conserva «ante la duda, se detiene —sobre un hecho ajeno a la corrida—». Sube **minor**: ninguna fase ni insumo nuevo. | Mesa de lógica de decisión, 2026-10-27 |
+| 8.23 | 2026-12-11 | **§8.1 suma el aviso de derogación** (framework 13.24, expediente `0005` del framework): un requisito que contradice un ADR vigente no se rechaza por eso ni se cumple callándolo. Antes de aplicar, el orquestador lee el índice de los ADR `Aceptado` del ámbito, abre los que tocan el mismo objeto y asienta `Leídas: n de N`. Si hay contradicción, avisa una vez, con vencimiento, qué decía, quién lo tomó y por qué. Fija el bloque, a quién va según el origen del requisito, que al vencer decide la reversibilidad y no el ADR anterior, que lo provisorio no es deriva mayor mientras el aviso esté abierto, y que la transición de estados la hace el orquestador en la unidad en que asienta la confirmación o el vencimiento. No es una quinta familia de detención. La prueba de materialidad de §8.1 se alinea: el ADR consecuente nace `Propuesto`. **El cierre de unidad y §12.1 T4** suman la línea `Derogaciones`; **§5.1** nombra el calificador `enmendado por`; **§7.0** suma el aviso sin confirmar a `Decisiones-Pendientes.md`; **§15** suma tres términos. Sube **minor**: ninguna fase ni insumo nuevo. | Expediente 0005 del framework |

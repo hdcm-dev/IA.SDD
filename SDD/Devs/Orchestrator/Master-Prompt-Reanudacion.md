@@ -1,7 +1,7 @@
 # Master prompt SDD — Orquestador de reanudación
 
 **Archivo:** `Master-Prompt-Reanudacion.md`
-**Versión:** 1.15
+**Versión:** 1.16
 **Idioma:** Español rioplatense neutro técnico
 **Modo:** lectura, diagnóstico y **entrega de contexto**, con detención obligatoria. **No escribe nada del destino salvo su propio informe**, y no ejecuta el trabajo que despacha
 **Prerequisitos:** un repositorio destino con `SDD/` poblado. No exige memoria de ninguna sesión anterior
@@ -151,6 +151,13 @@ paso 0, que **no produce contenido** —pone a salvo lo que ya estaba— y que a
    o que no llevan declaración; se **listan**, por categoría faltante, y los anteriores a la versión en
    que el destino adoptó §14 se nombran como tales y no cuentan como pendientes (§14.6). La
    reanudación no reintegra nada: lo que falte va a la mesa de §3.1 como cualquier divergencia.
+   **Y las derogaciones a medias** (`Rules-Arquitectura-Tecnica.md` §3.7): los ADR en `Propuesto` cuya tabla
+   de relación deroga o enmienda a otro, con su fila de aviso en `Decisiones-Pendientes.md` y su vencimiento;
+   los avisos **ya vencidos** sin transición asentada; y las derogaciones asentadas en una sola punta. Se
+   **listan**, y las que involucran sólo ADR sin el renglón `Origen del requisito` se nombran como forma
+   anterior y no cuentan como pendientes. La reanudación **no vuelve a emitir un aviso de derogación ya
+   emitido** (`Master-Prompt.md` §8.1) y no hace la transición: presenta en R1 lo que se avisó, a quién y
+   cuándo vence o venció, y la transición es del orquestador que continúa.
 
    **Es la comprobación más barata de todo el método y por eso vive acá.** La reanudación ya lee el
    árbol entero sin memoria; preguntarle además «¿qué se difirió y ya venció?» no cuesta una pasada
@@ -573,3 +580,4 @@ entonces el contexto vuelve a vivir sólo en la sesión.
 | 1.13 | 2026-09-12 | **La salida D declara qué hace cuando su punto de continuación no está en el roadmap** (framework 13.14), por el reporte `25`. §4 no contemplaba el caso: si el Product Owner decidió un cambio de alcance posterior al handoff y no lo asentó, «lo que sigue» no es una etapa que el roadmap nombre, y D no puede inferirla ni continuar como si lo fuera. Pasa a tratarse como la divergencia que es, llevada a la mesa de §3.1, que convoca el evento de `Rules-Backlog-Tecnico.md` §3.6 (`Master-Prompt.md` §13.1). Sube **minor**: precisa qué hace una salida existente ante un caso que antes no declaraba, sin agregar ninguna salida nueva. | Intervención del disparador de alcance (reporte 25) |
 | 1.14 | 2026-09-13 | **R0 paso 4 lee los expedientes de caso abiertos** (framework 13.18, reporte `31`): los de forma vigente cuyo último folio no es `resolucion` ni `archivo`, o cuyo pase tiene un evento de cierre no cumplido, con su suspensión contrastada. **Los de forma histórica se nombran y no cuentan**: el único ejemplar de destino termina en `resolucion` sin pase legible, y contarlo lo habría listado abierto para siempre. **§0** cablea la mesa antes de la detención de `Master-Prompt.md` §8.1 para las contradicciones que no bloquean. **§5** remite el punto de continuación al pase del último folio. Sube **minor**. | Intervención del reporte `31` |
 | 1.15 | 2026-09-16 | **R0 paso 4 lee los expedientes resueltos sin reintegrar y R1 los lista** (framework 13.20, expediente `0003` del framework, `Root-Rules.md` §14.5): por categoría declarada en la resolución y sin fila de control de cambios que los cite; los anteriores a la versión en que el destino adoptó §14 se nombran y no cuentan. La reanudación sigue sin escribir: lo que falte es divergencia para la mesa de §3.1. Sube **minor**. |
+| 1.16 | 2026-12-11 | **R0 paso 4 lista las derogaciones a medias** (framework 13.24, expediente `0005` del framework; `Rules-Arquitectura-Tecnica.md` §3.7 y `Master-Prompt.md` §8.1): los ADR en `Propuesto` que derogan o enmiendan a otro, con su aviso y su vencimiento; los avisos vencidos sin transición asentada; y las derogaciones en una sola punta. La reanudación no vuelve a emitir un aviso ya emitido ni hace la transición: lo presenta en R1. Sigue sin escribir. Sube **minor**. |
