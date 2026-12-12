@@ -3,7 +3,7 @@
 **Carpeta target:** `SDD/Docs/Audit/` del repositorio destino
 **Nivel de aplicación (`Vocabulario-Rules.md` §4 R3):** Framework
 **Agente target:** los orquestadores de reanudación y de migración, y AG-00970 (Presidente de mesa) en tiempo de ejecución
-**Versión de las reglas:** 1.7
+**Versión de las reglas:** 1.8
 
 ---
 
@@ -233,8 +233,8 @@ antes de leer el árbol sería el playbook que la regla prohíbe.
 ## 4. Contrato de entrada
 
 **La mesa no arranca sin esto, y no lo releva ella.** Lo aporta el orquestador que la convoca. Si un
-campo falta, **ése es el primer hallazgo del registro** y la mesa lo resuelve con un supuesto
-declarado, no preguntando.
+campo falta, **ése es el primer hallazgo del registro** y la mesa lo resuelve con una presunción
+declarada —rige hasta que alguien la refuta—, no preguntando.
 
 | Campo | Qué lleva | De dónde sale |
 | --- | --- | --- |
@@ -740,3 +740,4 @@ Insumos: {{LISTA}}, `Vocabulario-Rules.md`, y el contrato de entrada de la mesa.
 | 1.5 | 2026-09-16 | **La mesa declara la reintegración y no absuelve desvíos con el código** (framework 13.20, expediente `0003` del framework). **§6.1**: una cita del código que contradice un ADR cerrado del contrato es deriva mayor, no defecto documental; el parche va al código o a un ADR nuevo, nunca a reescribir el ADR. **§6.6**: cada parche `APLICAR` nombra el artefacto de especificación que altera; la resolución lleva la fila `Reintegra` de `Root-Rules.md` §14.4 y la ejecuta quien aplica, como último tramo. **§6.7**: el bloque de cierre cita esa fila. **§7 disparador 3**: en una mesa a pedido cuyo pedido foliado es el cambio de alcance, el pedido es el arbitraje y el ciclo no se bloquea. Medido: de cuatro mesas de un destino, una escribió el bloque de cierre y cuatro la resolución —por eso la declaración va en la resolución—; dos diseñaron cambios de alcance pedidos por el Product Owner y con la letra de la 1.4 habrían quedado bloqueadas. Sube **minor**: un registro emitido bajo la 1.4 sigue cumpliendo. | Expediente 0003 del framework |
 | 1.6 | 2026-10-27 | **La prueba de materialidad va antes de la lista** (mesa de lógica de decisión, despacho X01; casos C01, C02, C14 y C17 del corpus D02). **§7:** prueba de materialidad y ADR consecuente; disparador 3 «estructural»; disparador 6 sólo entre irreversibles; disparador 5 suma producción, organización ajena y credenciales; disparadores 8, 9 (acotado) y 10 (obstáculo en el momento). Sube **minor**: una escalada emitida bajo la 1.5 sigue siendo válida. | Mesa de lógica de decisión, 2026-10-27 |
 | 1.7 | 2026-12-11 | **§7: un ADR vigente no es un disparador, y la mesa tampoco lo pasa por alto** (framework 13.24, expediente `0005` del framework). El requisito que contradice un ADR `Aceptado` lleva al plan un ADR nuevo que lo deroga o lo enmienda con los motivos heredados, y a la resolución el aviso de derogación de `Master-Prompt.md` §8.1, una sola vez y con vencimiento. **El ADR consecuente deja de escribirse `Aceptado` en el acto**: nace `Propuesto` y rige por delegación al confirmarse o al vencer el aviso. La lista de disparadores no cambia. Sube **minor**: una escalada emitida bajo la 1.6 sigue siendo válida. | Expediente 0005 del framework |
+| 1.8 | 2026-12-12 | **§4: el campo que falta se resuelve con una presunción declarada, que rige hasta que alguien la refuta** (framework 13.25, consulta 51 de una base derivada, hallazgo C4-H6). «Supuesto» nombraba cosas distintas; la bibliografía de la argumentación separa la aserción (quien afirma, prueba), la presunción (rige hasta que la refutan) y la suposición (no compromete a nadie), y lo que la mesa hace con un campo faltante es lo segundo. Sin otro cambio. |
