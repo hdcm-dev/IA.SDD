@@ -3,6 +3,20 @@
 Todos los cambios relevantes de este repositorio (`IA.SDD`) se documentan acá.
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
+## [13.25] - 2026-12-12
+
+**Tres precisiones que pidió una base que deriva de este framework** (consulta 51; hallazgos de la mesa de bibliografía de esa base). Sube **minor** porque `Mesa-Rules.md` sube de 1.7 a 1.8. El conjunto 13.24 queda en `_legacy/13.24/`.
+
+### Cambiado
+
+- `SDD/Devs/Orchestrator/Master-Prompt.md` **8.24** (formal-H6): el default que avanza es de la detención que espera al lote de §7.0, no de toda detención. La bloqueante de §7.0 no lleva un default que avance. Es lo que ya decía el bloque de §8.1 (`SI NO RESPONDÉS`, obligatorio si sale en el lote).
+- `SDD/Devs/Rules/Mesa-Rules.md` **1.8** (C4-H6): en §4, el campo que falta en el contrato de entrada se resuelve con una **presunción** declarada, que rige hasta que alguien la refuta, en lugar de un «supuesto».
+- `Conocimiento/Knowledge-Mesa-De-Expertos-A-Pedido.md` **2.1** (C4-H8): la carta de despacho pide, por cada hallazgo, su **blanco**: el dato, el paso, el respaldo o la excepción que ataca.
+
+### No cambiado
+
+- Las otras dos precisiones de la consulta 51 no tienen texto en este framework: la tabla de fuentes de una pieza (C1-H2) y la línea sobre «deducir» (C4-H2) son de la base derivada.
+
 ## [13.24] - 2026-12-11
 
 **Una ADR nueva contradecía a una vigente sin nombrarla, y el pedido que las enfrentó volvió a quien lo hizo como si necesitara permiso.** En un destino, un ADR nuevo, todavía `Propuesto` y ya implementado en una rama, cambiaba una regla sin nombrar al ADR vigente que contradecía, que asentaba el veto de una mesa anterior. Y cuando el Product Owner pidió lo contrario del veto, su pedido se le presentó como «el choque». El Product Owner pidió que la regla quede en el framework. Un requisito —suyo, de un agente o de una mesa— lleva a una propuesta y a un ADR nuevo que deroga al anterior y ajusta los relacionados. El anterior no se borra. Y ante la contradicción se avisa una vez, sin vetar y sin callar. Expediente `Expedientes/0005-Derogacion-De-ADR-Y-Aviso-Unico/`. Nota de coherencia: `SDD/Devs/Guides/Coherencia-Derogacion-De-ADR.md`. El conjunto superado (13.23) queda en `_legacy/13.23/`.

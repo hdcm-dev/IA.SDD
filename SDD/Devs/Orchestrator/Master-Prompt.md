@@ -1,7 +1,7 @@
 # Master prompt SDD — Orquestador del producto
 
 **Archivo:** `Master-Prompt.md`
-**Versión:** 8.23
+**Versión:** 8.24
 **Idioma:** Español rioplatense neutro técnico
 **Modo:** plan-then-confirm con subagentes + audit independiente
 **Prerequisitos:** `SDD/Intake/PRODUCT-INTAKE-<Slug-Producto>.md` completo. El `PRODUCT-MANIFEST` lo deriva el orquestador del intake durante la fase de validación (§3); no es un insumo a completar a mano.
@@ -1028,8 +1028,9 @@ aditivo o estructural?, ¿su reversión entra en una línea?, ¿pone en riesgo e
 es la norma que choca?, ¿tiene efecto externo? Lo aditivo, reversible, sin riesgo y sin efecto externo **no
 requiere autoridad del humano**: se resuelve —si choca con un ADR propio, con un ADR consecuente que lo deroga o
 lo enmienda (`Rules-Arquitectura-Tecnica.md` §3.7), que nace `Propuesto` y pasa a `Aceptado` al confirmarse o al
-vencer el aviso de derogación de más abajo— y se declara en la entrega. Lo que sí se detiene sale con propuesta,
-default que avanza y qué respuesta cambiaría la decisión.
+vencer el aviso de derogación de más abajo— y se declara en la entrega. Lo que sí se detiene sale con propuesta y qué respuesta cambiaría la
+decisión; si espera al lote de §7.0, también con su default (`SI NO RESPONDÉS`). La que §7.0 declara bloqueante
+no lleva un default que avance: espera la respuesta.
 
 **La cita es el criterio, no la intuición.** Un hallazgo que se puede sostener citando archivo y línea
 lo puede cerrar el agente; uno que sólo se puede sostener opinando, no. Verificado en la corrida que lo
@@ -2105,3 +2106,4 @@ Reglas de versionado:
 | 8.21 | 2026-09-16 | **La reintegración de un cambio posterior al handoff entra al orquestador** (framework 13.20, expediente `0003` del framework). **§6 y §7** suman a la Fase I el paso «1 bis» que devuelve a 02, 03, 05, 06 y a la fuente de alcance lo que el incremento cambió, por `Root-Rules.md` §14. **§10 acota el P0** «un documento contradice el código» a los documentos que describen el sistema como hecho: una contradicción con un ADR `Aceptado` es deriva mayor con sus dos vías, nunca la reescritura del ADR; la Fase I corre además A13–A15 de `Expediente-Rules.md`. **§10.0** suma las comprobaciones 9 (versión de cabecera = última fila del historial) y 10 (expedientes resueltos reintegrados, por categoría declarada). **§12.1 T3** suma las unidades «tramo de un plan aprobado» e «incremento posterior al handoff»; **T4** suma las líneas `Apartamientos:` y `Especificación:`. **§13.1 y §15** corrigen la cita a `Rules-Backlog-Tecnico.md` §3.4, que nació rota en 13.14 (la política de versionado y su evento viven en §3.6); la fila 8.18 de este historial la conserva como estaba, porque un historial no se reescribe. **§15** suma el término. Sube **minor**: un paso dentro de una fase existente, comprobaciones nuevas y líneas de entrega; ninguna fase nueva ni insumo obligatorio nuevo. | Expediente 0003 del framework |
 | 8.22 | 2026-10-27 | **§9: prueba de materialidad antes de detener** (mesa de lógica de decisión, despacho X01; caso C01 del corpus D02: una mesa elevó la superación de un ADR propio frente a un agregado de documentación aditivo y reversible). Se conserva «ante la duda, se detiene —sobre un hecho ajeno a la corrida—». Sube **minor**: ninguna fase ni insumo nuevo. | Mesa de lógica de decisión, 2026-10-27 |
 | 8.23 | 2026-12-11 | **§8.1 suma el aviso de derogación** (framework 13.24, expediente `0005` del framework): un requisito que contradice un ADR vigente no se rechaza por eso ni se cumple callándolo. Antes de aplicar, el orquestador lee el índice de los ADR `Aceptado` del ámbito, abre los que tocan el mismo objeto y asienta `Leídas: n de N`. Si hay contradicción, avisa una vez, con vencimiento, qué decía, quién lo tomó y por qué. Fija el bloque, a quién va según el origen del requisito, que al vencer decide la reversibilidad y no el ADR anterior, que lo provisorio no es deriva mayor mientras el aviso esté abierto, y que la transición de estados la hace el orquestador en la unidad en que asienta la confirmación o el vencimiento. No es una quinta familia de detención. La prueba de materialidad de §8.1 se alinea: el ADR consecuente nace `Propuesto`. **El cierre de unidad y §12.1 T4** suman la línea `Derogaciones`; **§5.1** nombra el calificador `enmendado por`; **§7.0** suma el aviso sin confirmar a `Decisiones-Pendientes.md`; **§15** suma tres términos. Sube **minor**: ninguna fase ni insumo nuevo. | Expediente 0005 del framework |
+| 8.24 | 2026-12-12 | **§8.1: el default que avanza es del lote, no de toda detención** (framework 13.25, consulta 51 de una base derivada, hallazgo formal-H6). La frase decía que lo que se detiene sale «con propuesta, default que avanza y qué respuesta cambiaría la decisión», y contradecía el bloque de §8.1, donde `SI NO RESPONDÉS` es obligatorio sólo si la detención sale en el lote de §7.0. Ahora la detención bloqueante de §7.0 no lleva un default que avance. Sin otro cambio de comportamiento. |
