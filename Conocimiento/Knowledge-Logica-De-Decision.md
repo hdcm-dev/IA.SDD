@@ -344,7 +344,7 @@ perfil.
 | **Lote 13 filas** | 8 DECIDIR (L1, L2, L3, L6, L7, L8, L10, L13), 3 DECIDIR + AVISAR (L4, L5, L12), 2 CONSULTAR (L9 si ocurre la compra, L11) | 85 % de elevación evitable |
 
 
-**Equivalencias en esta copia (IA.SDD).** Copia fiel de la versión 1.0 de la base de conocimiento; sólo cambian la cabecera y esta tabla. Los alias de reglas resuelven así: `Detencion-Y-Lote` §3.2–§3.7 → `SDD/Devs/Orchestrator/Master-Prompt.md` §8.1 y §9; `Mesa` §3.6 → `SDD/Devs/Rules/Mesa-Rules.md` §7; `Escalas-De-Juicio` §3.4 → `SDD/Devs/Rules/Mesa-Rules.md` §6.1 y `Rules-Arquitectura-Tecnica.md` §3.3; `Forma-De-Conocimiento` → `SDD/Devs/Rules/Rules-Base-Conocimiento.md`; los conocimientos, por su archivo en esta carpeta. «Decisión registrada» = ADR de `Rules-Arquitectura-Tecnica.md`; «quien pidió» = el Product Owner.
+**Equivalencias en esta copia (IA.SDD).** Copia congelada en 1.0 (2026-10-27); la vigente es la de IA.Knowledge.Base. Copia fiel de la versión 1.0 de la base de conocimiento; sólo cambian la cabecera y esta tabla. Los alias de reglas resuelven así: `Detencion-Y-Lote` §3.2–§3.7 → `SDD/Devs/Orchestrator/Master-Prompt.md` §8.1 y §9; `Mesa` §3.6 → `SDD/Devs/Rules/Mesa-Rules.md` §7; `Escalas-De-Juicio` §3.4 → `SDD/Devs/Rules/Mesa-Rules.md` §6.1 y `Rules-Arquitectura-Tecnica.md` §3.3; `Forma-De-Conocimiento` → `SDD/Devs/Rules/Rules-Base-Conocimiento.md`; los conocimientos, por su archivo en esta carpeta. «Decisión registrada» = ADR de `Rules-Arquitectura-Tecnica.md`; «quien pidió» = el Product Owner.
 
 **Dependencias:**
 
