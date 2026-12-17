@@ -3,6 +3,18 @@
 Todos los cambios relevantes de este repositorio (`IA.SDD`) se documentan acá.
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/).
 
+## [13.25.1] - 2026-12-17
+
+**La copia de `Logica-De-Decision` queda congelada en 1.0, declarada** (consulta 69, decisión del PO del 15/12). La 1.4 de ese conocimiento sale sólo en IA.Knowledge.Base, y esta copia se queda atrás. Sube **patch**: no cambia ninguna regla, plantilla ni orquestador (§VI.5). El conjunto 13.25 queda en `_legacy/13.25/`.
+
+### Cambiado
+
+- `Conocimiento/Knowledge-Logica-De-Decision.md` sigue en **1.0**. En §9, el párrafo «Equivalencias en esta copia» declara: «Copia congelada en 1.0 (2026-10-27); la vigente es la de IA.Knowledge.Base». Ese párrafo queda fuera de la huella del cuerpo: `deriva-logica-de-decision.py --calcular` da `5144666d…` antes y después.
+
+### No cambiado
+
+- El cuerpo del conocimiento y su historia: no se reescribe nada de lo publicado.
+
 ## [13.25] - 2026-12-12
 
 **Tres precisiones que pidió una base que deriva de este framework** (consulta 51; hallazgos de la mesa de bibliografía de esa base). Sube **minor** porque `Mesa-Rules.md` sube de 1.7 a 1.8. El conjunto 13.24 queda en `_legacy/13.24/`.
